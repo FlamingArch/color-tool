@@ -21,7 +21,7 @@ export default function RootLayout() {
           tabBarPosition: "left",
           tabBarStyle: {
             borderWidth: 0,
-            borderColor: "#fff"
+            borderColor: "#fff",
           },
         }}
       >
