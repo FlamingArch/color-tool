@@ -1,27 +1,47 @@
-export default function rybToRgb(red: number, yellow: number, blue: number): {
-    r: number;
-    g: number;
-    b: number;
-} {
-  // Normalize values to be between 0 and 1 (important!)
-  red   = red / 255;
-  yellow = yellow / 255;
-  blue  = blue / 255;
+function cubicInt(t: number, A: number, B: number) {
+  var weight = t * t * (3 - 2 * t);
+  return A + weight * (B - A);
+}
 
-  // RYB to RGB conversion formulas (simplified)
-  let r = (red * 0.5) + (yellow * 0.3) + (blue * 0.2);
-  let g = (red * 0.3) + (yellow * 0.6) + (blue * 0.1);
-  let b = (red * 0.2) + (yellow * 0.1) + (blue * 0.7);
+function getR(iR: number, iY: number, iB: number) {
+  // red
+  var x0 = cubicInt(iB, 1.0, 0.163);
+  var x1 = cubicInt(iB, 1.0, 0.0);
+  var x2 = cubicInt(iB, 1.0, 0.5);
+  var x3 = cubicInt(iB, 1.0, 0.2);
+  var y0 = cubicInt(iY, x0, x1);
+  var y1 = cubicInt(iY, x2, x3);
+  return Math.ceil(255 * cubicInt(iR, y0, y1));
+}
 
-  // Clamp values to be between 0 and 1
-  r = Math.max(0, Math.min(1, r));
-  g = Math.max(0, Math.min(1, g));
-  b = Math.max(0, Math.min(1, b));
+function getG(iR: number, iY: number, iB: number) {
+  // green
+  var x0 = cubicInt(iB, 1.0, 0.373);
+  var x1 = cubicInt(iB, 1.0, 0.66);
+  var x2 = cubicInt(iB, 0.0, 0.0);
+  var x3 = cubicInt(iB, 0.5, 0.094);
+  var y0 = cubicInt(iY, x0, x1);
+  var y1 = cubicInt(iY, x2, x3);
+  return Math.ceil(255 * cubicInt(iR, y0, y1));
+}
 
-  // Convert back to 0-255 for display
-  return {
-    r: Math.round(r * 255),
-    g: Math.round(g * 255),
-    b: Math.round(b * 255)
-  };
+function getB(iR: number, iY: number, iB: number) {
+  // blue
+  var x0 = cubicInt(iB, 1.0, 0.6);
+  var x1 = cubicInt(iB, 0.0, 0.2);
+  var x2 = cubicInt(iB, 0.0, 0.5);
+  var x3 = cubicInt(iB, 0.0, 0.0);
+  var y0 = cubicInt(iY, x0, x1);
+  var y1 = cubicInt(iY, x2, x3);
+  return Math.ceil(255 * cubicInt(iR, y0, y1));
+}
+
+export default function ryb2rgb(rybR: number, rybY: number, rybB: number) {
+  var R = rybR / 255;
+  var Y = rybY / 255;
+  var B = rybB / 255;
+  var R1 = getR(R, Y, B);
+  var G1 = getG(R, Y, B);
+  var B1 = getB(R, Y, B);
+  return { r: R1, g: G1, b: B1 };
 }
