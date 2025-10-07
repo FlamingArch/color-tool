@@ -5,9 +5,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { rgbToHex } from "../functions";
 
 export default function Page() {
-  const [r, setR] = useState(Math.round(Math.random() * 255))
-  const [g, setG] = useState(Math.round(Math.random() * 255))
-  const [b, setB] = useState(Math.round(Math.random() * 255))
+  const [r, setR] = useState(Math.round(Math.random() * 255));
+  const [g, setG] = useState(Math.round(Math.random() * 255));
+  const [b, setB] = useState(Math.round(Math.random() * 255));
 
   return (
     <SafeAreaView style={{ padding: 20, flex: 1, gap: 20 }}>
@@ -17,13 +17,16 @@ export default function Page() {
           width: "100%",
           height: "auto",
           aspectRatio: 12 / 9,
-          backgroundColor: rgbToHex(r,g,b),
+          backgroundColor: rgbToHex(r, g, b),
           borderWidth: 8,
           borderColor: "white",
           borderRadius: 24,
           boxShadow: "0px 6px 20px #0003",
         }}
       />
+      <Text style={{ fontWeight: "bold", textTransform: "uppercase", color: "#F00"}}>
+        Red
+      </Text>
       <Slider
         style={{ width: "100%", height: 40 }}
         minimumValue={0}
@@ -35,6 +38,9 @@ export default function Page() {
         value={r}
         onValueChange={setR}
       />
+      <Text style={{ fontWeight: "bold", textTransform: "uppercase", color: "#0F0"}}>
+        Green
+      </Text>
       <Slider
         style={{ width: "100%", height: 40 }}
         minimumValue={0}
@@ -46,6 +52,9 @@ export default function Page() {
         value={g}
         onValueChange={setG}
       />
+      <Text style={{ fontWeight: "bold", textTransform: "uppercase", color: "#00F"}}>
+        Blue
+      </Text>
       <Slider
         style={{ width: "100%", height: 40 }}
         minimumValue={0}
