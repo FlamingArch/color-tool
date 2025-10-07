@@ -18,7 +18,11 @@ export default function RootLayout() {
           tabBarActiveTintColor: "#04F",
           tabBarVariant: "material",
           tabBarShowLabel: true,
-          tabBarPosition: "left"
+          tabBarPosition: "left",
+          tabBarStyle: {
+            borderWidth: 0,
+            borderColor: "#fff"
+          },
         }}
       >
         <Tabs.Screen

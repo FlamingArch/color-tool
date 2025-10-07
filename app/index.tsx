@@ -9,6 +9,8 @@ export default function Page() {
       <Text style={{ fontSize: 28 }}>Wheel</Text>
       <View
         style={{
+          width: "100%",
+          height: "auto",
           flex: 1,
           alignItems: "center",
           padding: 20,
@@ -20,6 +22,7 @@ export default function Page() {
           style={{
             flex: 1,
             width: "100%",
+            maxWidth: 400
           }}
         />
       </View>
