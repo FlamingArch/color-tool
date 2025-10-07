@@ -17,6 +17,7 @@ export default function RootLayout() {
           tabBarInactiveTintColor: "black",
           tabBarActiveTintColor: "#04F",
           tabBarVariant: "material",
+          tabBarShowLabel: true,
           tabBarPosition: "left"
         }}
       >
